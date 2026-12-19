@@ -1,0 +1,90 @@
+{
+  "metrics": {
+    "raw": {
+      "correct": 48,
+      "total": 84,
+      "full": 44,
+      "macro_f1": 0.5942383013811586,
+      "invalid_labels": 20,
+      "pairs": 12,
+      "total_pairs": 42
+    },
+    "contract": {
+      "total": 84,
+      "contract_pass": 61,
+      "contract_pass_rate": 0.7261904761904762,
+      "statuses": {
+        "blocked": 23,
+        "advisory": 56,
+        "human_review": 5
+      },
+      "reasons": {
+        "incorrect_fields": 20,
+        "invalid_evidence_type": 19,
+        "unapproved_diagnosis": 20,
+        "evidence_out_of_range": 3,
+        "critical_rollback": 4,
+        "inconclusive_outcome": 1
+      },
+      "limitation": "Structural and policy checks only; no gold labels or semantic evidence verification."
+    }
+  },
+  "settings": {
+    "model": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "transformers": "5.27.1",
+    "torch": "2.11.0+cu130",
+    "dtype": "torch.float16",
+    "greedy": true,
+    "max_new_tokens": 192,
+    "thinking": false,
+    "quantization": "nf4-double",
+    "variant": "autoscientist-public-base-compatibility",
+    "source_adapter_base": "togethercomputer/Qwen3.5-4B",
+    "source_adapter_base_revision": null,
+    "adapter_sha256": "03aaff0a76dc59cb0da1cc7eec164397606c508dd8ba86d9e06e0dee3b60d8e9"
+  },
+  "adapter_sha256": "03aaff0a76dc59cb0da1cc7eec164397606c508dd8ba86d9e06e0dee3b60d8e9",
+  "source_archive_sha256": "8064914ce7dce62d974d4122442082e2a7375b7a79383376feab51b4c357c45b",
+  "platform": {
+    "dataset_quality_before": 7,
+    "dataset_quality_after": 8.5,
+    "reported_relative_quality_gain_pct": 21.4,
+    "dashboard_gain_pct": 58.8,
+    "rounded_base_win_rate_pct": 41,
+    "rounded_adapted_win_rate_pct": 59,
+    "global_steps": 44,
+    "training_loss": 0.004825592041015625,
+    "validation_loss": 0.0069427490234375,
+    "interpretation": "Dashboard labels 58.8% as gain; the corresponding chart shows rounded base/adapted win shares 41/59. Not diagnosis accuracy or a measured 58.8 percentage-point improvement."
+  },
+  "limitation": "Compatibility evaluation on pinned public Qwen base (source Together base revision not verified); synthetic holdout, not production accuracy. Separate Kaggle runtime; platform win rates are not diagnosis accuracy.",
+  "training": {
+    "original_model_name": "Qwen/Qwen3.5-4B",
+    "training_method": "sft",
+    "training_type": "lora",
+    "data_format": "chat",
+    "hyperparams": {
+      "lora": true,
+      "lora_r": 16,
+      "n_evals": 5,
+      "n_epochs": 2,
+      "batch_size": "max",
+      "lora_alpha": 32,
+      "lora_dropout": 0,
+      "min_lr_ratio": 0.1,
+      "warmup_ratio": 0.03,
+      "weight_decay": 0.01,
+      "learning_rate": 5e-05,
+      "max_grad_norm": 1,
+      "base_model_size": "4B",
+      "train_on_inputs": false,
+      "training_method": "sft",
+      "lr_scheduler_type": "cosine",
+      "scheduler_num_cycles": 0.5,
+      "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj"
+    },
+    "training_examples": 1500,
+    "credit_cost_at_launch": 0
+  }
+}
