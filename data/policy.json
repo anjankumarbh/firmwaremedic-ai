@@ -1,0 +1,58 @@
+{
+  "network": {
+    "severity": "medium",
+    "action": "check_connectivity"
+  },
+  "timeout": {
+    "severity": "medium",
+    "action": "inspect_transfer_timing"
+  },
+  "storage": {
+    "severity": "medium",
+    "action": "review_space"
+  },
+  "battery": {
+    "severity": "medium",
+    "action": "charge_then_recheck"
+  },
+  "checksum": {
+    "severity": "high",
+    "action": "quarantine_and_verify_digest"
+  },
+  "signature": {
+    "severity": "high",
+    "action": "verify_signer_and_trust_chain"
+  },
+  "incompatible": {
+    "severity": "high",
+    "action": "check_device_target"
+  },
+  "downgrade": {
+    "severity": "high",
+    "action": "check_approved_version"
+  },
+  "resume": {
+    "severity": "medium",
+    "action": "validate_resume_state"
+  },
+  "install": {
+    "severity": "high",
+    "action": "inspect_write_diagnostics"
+  },
+  "boot": {
+    "severity": "high",
+    "action": "inspect_boot_health"
+  },
+  "rollback": {
+    "severity": "critical",
+    "action": "escalate_recovery"
+  },
+  "success": {
+    "severity": "none",
+    "action": "no_action"
+  },
+  "unknown": {
+    "severity": "unknown",
+    "action": "collect_more_logs"
+  }
+}

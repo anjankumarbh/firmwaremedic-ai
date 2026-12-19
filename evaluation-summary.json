@@ -1,0 +1,110 @@
+{
+  "metrics": {
+    "original": {
+      "raw": {
+        "correct": 43,
+        "total": 84,
+        "full": 20,
+        "macro_f1": 0.4337559266130695,
+        "invalid_labels": 1,
+        "pairs": 9,
+        "total_pairs": 42
+      },
+      "contract": {
+        "total": 84,
+        "contract_pass": 82,
+        "contract_pass_rate": 0.9761904761904762,
+        "statuses": {
+          "human_review": 15,
+          "advisory": 67,
+          "blocked": 2
+        },
+        "reasons": {
+          "inconclusive_outcome": 8,
+          "duplicate_or_unsorted_evidence": 1,
+          "critical_rollback": 7,
+          "unapproved_diagnosis": 1
+        },
+        "limitation": "Structural and policy checks only; no gold labels or semantic evidence verification."
+      }
+    },
+    "quantized": {
+      "raw": {
+        "correct": 41,
+        "total": 84,
+        "full": 2,
+        "macro_f1": 0.44239887097029956,
+        "invalid_labels": 1,
+        "pairs": 8,
+        "total_pairs": 42
+      },
+      "contract": {
+        "total": 84,
+        "contract_pass": 10,
+        "contract_pass_rate": 0.11904761904761904,
+        "statuses": {
+          "advisory": 9,
+          "blocked": 74,
+          "human_review": 1
+        },
+        "reasons": {
+          "incorrect_fields": 74,
+          "critical_rollback": 1,
+          "unapproved_diagnosis": 1
+        },
+        "limitation": "Structural and policy checks only; no gold labels or semantic evidence verification."
+      }
+    },
+    "finetuned": {
+      "raw": {
+        "correct": 75,
+        "total": 84,
+        "full": 75,
+        "macro_f1": 0.8737262737262738,
+        "invalid_labels": 0,
+        "pairs": 33,
+        "total_pairs": 42
+      },
+      "contract": {
+        "total": 84,
+        "contract_pass": 84,
+        "contract_pass_rate": 1.0,
+        "statuses": {
+          "advisory": 64,
+          "human_review": 20
+        },
+        "reasons": {
+          "inconclusive_outcome": 14,
+          "critical_rollback": 6
+        },
+        "limitation": "Structural and policy checks only; no gold labels or semantic evidence verification."
+      }
+    }
+  },
+  "finetuning_vs_quantized": {
+    "diagnosis_pp": 40.476190476190474,
+    "exact_response_pp": 86.9047619047619,
+    "macro_f1_delta": 0.4313274027559742,
+    "pair_accuracy_pp": 59.523809523809526
+  },
+  "adapter_sha256": "e56949cf47f117dd6fa9792113234d3ac7b17245194f7ac1347979a8bfae0aeb",
+  "selected_validation_loss": 0.020285292575650204,
+  "training_metrics": [
+    {
+      "stage": "initial",
+      "validation_loss": 0.6256585744823153
+    },
+    {
+      "stage": "epoch",
+      "epoch": 1,
+      "partial": false,
+      "examples": 2200,
+      "steps": 138,
+      "successful_updates": 138,
+      "train_loss": 0.01192251611967592,
+      "validation_loss": 0.020285292575650204,
+      "elapsed_seconds": 3709.793876092
+    }
+  ],
+  "limitation": "Synthetic holdout; contract checks do not verify semantic accuracy. No compliance or prize-eligibility claim."
+}
