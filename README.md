@@ -14,7 +14,7 @@ Numbered logs → Qwen + QLoRA adapter → structured JSON → contract checks �
 - No proprietary firmware logs, paid inference APIs or device control.
 
 ## Reproduce
-One full epoch finished in 61.83 minutes including validation (138 successful optimizer updates). Validation loss fell from 0.625659 to 0.020285. Use FirmwareMedic-Train.ipynb with a compatible free GPU. It contains synthetic training and validation data only; the blind holdout is excluded. See the model card for the exact settings and results once verified. Run the contract tests with:
+One full epoch finished in 61.83 minutes including validation (138 successful optimizer updates). Validation loss fell from 0.625659 to 0.020285. Use FirmwareMedic-Train.ipynb with a compatible free GPU. It contains synthetic training and validation data only; the blind holdout is excluded. See the linked Hugging Face model card for the exact settings and results. Run the contract tests with:
 ```sh
 python3 -m unittest discover -s tests -v
 ```
@@ -25,7 +25,13 @@ The offline demonstration replays recorded predictions; it is not live model inf
 Synthetic logs are not independently collected customer logs. Contract conformance does not prove semantic correctness. Human engineering review is required. This is a prototype, not a production safety system.
 
 ## Release status
-Initial release: the independently evaluated Colab adapter is verified locally. Model-hosting and demo links will be added after publication. The AutoScientist run is in progress.
+The independently evaluated Colab QLoRA adapter and interactive evaluation replay have been published:
+
+- [Hugging Face — model weights and model card](https://huggingface.co/anjanbhkumar/FirmwareMedic-Qwen3.5-4B-LoRA)
+- [Kaggle — model weights and documentation](https://www.kaggle.com/models/anjankumarbh/firmwaremedic-qwen3-5-4b-lora)
+- [Interactive evaluation demo — Hugging Face Spaces](https://huggingface.co/spaces/anjanbhkumar/FirmwareMedic-Demo)
+
+The separate AutoScientist run is in progress.
 
 ## Adaption experiment
 Adaptive Data reported a 21.4% dataset quality gain (7.0 → 8.5). The [saved Visualize chart](evidence/adaption-diagnosis-transitions.png) showed extensive label changes (83.2% after its normalization, versus 83.47% by our independent exact-label comparison). This justified retaining the original labels for the controlled training experiment. The original labels are synthetic reference annotations, not independently proven ground truth.
